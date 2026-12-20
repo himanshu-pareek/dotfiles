@@ -13,11 +13,36 @@
  )
 (global-auto-revert-mode 1)
 
-;; Set font to 30pt
-(set-face-attribute 'default nil :height 300)
+;; Set font to 20pt (Increase: C-x + / Decrease: C-x -)
+(set-face-attribute 'default nil :height 200)
 
 ;; Enable support for .editorconfig files
 (editorconfig-mode 1)
+
+;; Use spaces instead of hard tabs everywhere
+(setq-default indent-tabs-mode nil)
+
+(add-hook 'java-mode-hook
+          (lambda ()
+            ;; Set Java indentation to 4 spaces
+            (setq c-basic-offset 4
+                  tab-width 4
+                  indent-tabs-mode nil)
+
+            ;; Indent first wrapped argument by c-basic-offset
+            (c-set-offset 'arglist-intro '+)
+
+            ;; Align subsequent wrapped arguments with the first one
+            (c-set-offset 'arglist-cont-nonempty '+)
+
+            ;; Align the closing parenthesis with the start of the method declaration
+            (c-set-offset 'arglist-close 0)
+
+            ;; Indent case/default labels inside switch statements
+            (c-set-offset 'case-label '+)
+
+            ;; Optional: Keep statements inside a case indented one more level
+            (c-set-offset 'statement-case-intro '+)))
 
 ;; Custom directory for backup files (filename~)
 (setq backup-directory-alist '(("." . "~/.emacs.d/backups")))
@@ -52,10 +77,10 @@
 ;; Do some setups mentioned in the README (if want to see the svg thumbnail)
 
 ;; Add org-excalidraw to the list
-(add-to-list 'load-path "~/.emacs.d/lisp/org-excalidraw")
+;; (add-to-list 'load-path "~/.emacs.d/lisp/org-excalidraw")
 
 ;; Load org-excalidraw
-(require 'org-excalidraw)
+;; (require 'org-excalidraw)
 
 ;; Setup the directory to store the .excalidraw files
 ;; (setq org-excalidraw-default-directory "~/org/excalidraw")
@@ -74,4 +99,3 @@
 ;;   - Save it as an SVG or PNG with the same name as data file
 ;;   - In emacs, press "C-c C-x C-v" (refresh inline images)
 ;; ORG-EXCALIDRAW SETUP: END
-
