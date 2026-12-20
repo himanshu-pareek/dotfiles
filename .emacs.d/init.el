@@ -1,3 +1,9 @@
+;; Put all Emacs-generated Customize settings into a separate file
+(setq custom-file (expand-file-name "custom.el" user-emacs-directory))
+
+;; Load custom.el if it exists (remove this line if you want Emacs to ignore saved UI changes completely)
+(when (file-exists-p custom-file) (load custom-file))
+
 (custom-set-variables
  ;; custom-set-variables was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
