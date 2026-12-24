@@ -10,7 +10,15 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(display-line-numbers t)
- '(package-selected-packages '(protobuf-mode yaml-mode)))
+ '(package-selected-packages
+   '(magit markdown-mode protobuf-mode typescript-mode yaml-mode))
+ '(ring-bell-function 'ignore))
+
+(use-package markdown-mode
+  :ensure t
+  :mode ("\\.\\(?:md\\|markdown\\|mkd\\|mdown\\|mkdn\\|mdwn\\)" . markdown-mode)
+  :init (setq markdown-command "multimarkdown"))
+
 (custom-set-faces
  ;; custom-set-faces was added by Custom.
  ;; If you edit it by hand, you could mess it up, so be careful.
@@ -83,13 +91,13 @@
 ;; Do some setups mentioned in the README (if want to see the svg thumbnail)
 
 ;; Add org-excalidraw to the list
-;; (add-to-list 'load-path "~/.emacs.d/lisp/org-excalidraw")
+(add-to-list 'load-path "~/.emacs.d/lisp/org-excalidraw")
 
 ;; Load org-excalidraw
-;; (require 'org-excalidraw)
+(require 'org-excalidraw)
 
 ;; Setup the directory to store the .excalidraw files
-;; (setq org-excalidraw-default-directory "~/org/excalidraw")
+(setq org-excalidraw-default-directory "~/org/excalidraw")
 
 ;; System Integration
 ;; - Install excalidraw.com as an PWA
@@ -105,3 +113,11 @@
 ;;   - Save it as an SVG or PNG with the same name as data file
 ;;   - In emacs, press "C-c C-x C-v" (refresh inline images)
 ;; ORG-EXCALIDRAW SETUP: END
+
+;; GRADLE SETUP: START
+
+(add-to-list 'load-path "~/.emacs.d/lisp/gradle-runner")
+
+(require 'gradle-test-runner)
+
+;; GRADLE SETUP: END
